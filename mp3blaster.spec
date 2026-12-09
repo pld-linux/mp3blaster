@@ -16,6 +16,7 @@ Patch2:		%{name}-gcc15.patch
 URL:		http://mp3blaster.sourceforge.net/
 BuildRequires:	autoconf
 BuildRequires:	automake
+BuildRequires:	libstdc++-devel
 BuildRequires:	libvorbis-devel >= 1:1.0
 %{?with_lirc:BuildRequires:	lirc-devel}
 BuildRequires:	ncurses-devel >= 5.2
