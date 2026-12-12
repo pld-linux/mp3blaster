@@ -1,6 +1,9 @@
 #
 # Conditional build:
-%bcond_with	lirc	# with LIRC support.
+%bcond_with	lirc	# LIRC support
+%bcond_with	nas	# NAS audio output support
+%bcond_without	oss	# OSS audio output support
+%bcond_without	sdl	# SDL audio output support
 #
 Summary:	ncurses-based based MP3 player
 Summary(pl.UTF-8):	Odtwarzacz plików MP3 bazowany na ncurses
@@ -14,11 +17,14 @@ Source0:	https://downloads.sourceforge.net/mp3blaster/%{name}-%{version}.tar.gz
 Patch1:		%{name}-misc.patch
 Patch2:		%{name}-gcc15.patch
 URL:		http://mp3blaster.sourceforge.net/
-BuildRequires:	autoconf
+%{?with_sdl:BuildRequires:	SDL-devel}
+BuildRequires:	autoconf >= 2.59
 BuildRequires:	automake
+BuildRequires:	libsidplay-devel
 BuildRequires:	libstdc++-devel
 BuildRequires:	libvorbis-devel >= 1:1.0
 %{?with_lirc:BuildRequires:	lirc-devel}
+%{?with_nas:BuildRequires:	nas-devel}
 BuildRequires:	ncurses-devel >= 5.2
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -40,13 +46,17 @@ kolejność odtwarzania może być dobierana w bardzo elastyczny sposób.
 %patch -P2 -p1
 
 %build
-rm -f missing
 %{__aclocal}
 %{__autoconf}
+%{__autoheader}
 %{__automake}
 %configure \
 	%{?with_lirc:--with-lirc} \
-	--with-oggvorbis
+	%{?with_nas:--with-nas} \
+	--with-oggvorbis \
+	%{!?with_oss:--without-oss} \
+	%{!?with_sdl:--without-sdl}
+
 %{__make}
 
 %install
@@ -60,8 +70,12 @@ rm -rf $RPM_BUILD_ROOT
 
 %files
 %defattr(644,root,root,755)
-#%doc AUTHORS CREDITS ChangeLog NEWS README README.lirc TODO BUGS FAQ
-%doc AUTHORS CREDITS ChangeLog NEWS README TODO BUGS FAQ
-%attr(755,root,root) %{_bindir}/*
+%doc AUTHORS CREDITS ChangeLog FAQ README TODO
+%attr(755,root,root) %{_bindir}/mp3blaster
+%attr(755,root,root) %{_bindir}/mp3tag
+%attr(755,root,root) %{_bindir}/nmixer
+%attr(755,root,root) %{_bindir}/splay
 %{_datadir}/mp3blaster
-%{_mandir}/man1/*
+%{_mandir}/man1/mp3blaster.1*
+%{_mandir}/man1/nmixer.1*
+%{_mandir}/man1/splay.1*
