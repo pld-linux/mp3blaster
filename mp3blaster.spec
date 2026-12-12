@@ -14,9 +14,8 @@ License:	GPL
 Group:		Applications/Sound
 Source0:	https://downloads.sourceforge.net/mp3blaster/%{name}-%{version}.tar.gz
 # Source0-md5:	e3172472365c13bca0df521817891d67
-Patch1:		%{name}-misc.patch
 Patch2:		%{name}-gcc15.patch
-URL:		http://mp3blaster.sourceforge.net/
+URL:		https://mp3blaster.sourceforge.net/
 %{?with_sdl:BuildRequires:	SDL-devel}
 BuildRequires:	autoconf >= 2.59
 BuildRequires:	automake
@@ -42,7 +41,6 @@ kolejność odtwarzania może być dobierana w bardzo elastyczny sposób.
 
 %prep
 %setup -q
-#%%patch1 -p1  # check me!!!
 %patch -P2 -p1
 
 %build
